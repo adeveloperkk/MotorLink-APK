@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">MotorLink</string>
+    <string name="error_wifi_title">You\'re not connected to Wi-Fi</string>
+    <string name="error_wifi_desc">Connect your phone to the same Wi-Fi network as the motor controller and try again.</string>
+    <string name="error_unreachable_title">Motor Controller Unreachable</string>
+    <string name="error_unreachable_desc">Make sure the motor controller is powered on and connected to the same Wi-Fi network.</string>
+    <string name="retry_connection">Retry Connection</string>
+    <string name="device_info">Device: 192.168.1.51</string>
+    <string name="footer_text">Powered by Elevate Bharat</string>
+    <string name="app_title_label">MOTORLINK</string>
+</resources>

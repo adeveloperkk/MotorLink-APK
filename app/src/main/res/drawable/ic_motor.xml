@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Large Circle Background -->
+    <path
+        android:strokeColor="@color/circle_muted"
+        android:strokeWidth="8"
+        android:pathData="M100,20A80,80 0,1 1,99.99,20" />
+
+    <group android:translateX="45" android:translateY="70">
+        <!-- Motor Main Body -->
+        <path
+            android:fillColor="#A19C91"
+            android:pathData="M30,20h60v50h-60z" />
+
+        <!-- Motor Ridges -->
+        <path
+            android:fillColor="#7A756D"
+            android:pathData="M35,30h50v4h-50zM35,40h50v4h-50zM35,50h50v4h-50zM35,60h50v4h-50z" />
+
+        <!-- Motor Left Part -->
+        <path
+            android:fillColor="#8E8981"
+            android:pathData="M10,35h20v20h-20z" />
+        <path
+            android:fillColor="#7A756D"
+            android:pathData="M0,40h10v10h-10z" />
+
+        <!-- Motor Right Part -->
+        <path
+            android:fillColor="#8E8981"
+            android:pathData="M90,20c10,0 16,10 16,25s-6,25 -16,25z" />
+
+        <!-- Motor Top Connection -->
+        <path
+            android:strokeColor="#7A756D"
+            android:strokeWidth="4"
+            android:pathData="M70,20V10c0,-6 10,-6 10,0v4" />
+
+        <!-- Motor Base -->
+        <path
+            android:fillColor="#8E8981"
+            android:pathData="M25,70h70v6h-70z" />
+    </group>
+
+    <!-- Green Indicator Dot -->
+    <path
+        android:fillColor="@color/accent"
+        android:pathData="M145,55m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+
+</vector>
