@@ -24,7 +24,7 @@ class NetworkMonitor(private val context: Context) {
         return capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
     }
 
-    suspend fun checkHostReachability(host: String = "192.168.1.51", port: Int = 80, timeout: Int = 2000): Boolean {
+    suspend fun checkHostReachability(host: String = "motorcontroller.local", port: Int = 80, timeout: Int = 2000): Boolean {
         return withContext(Dispatchers.IO) {
             try {
                 Socket().use { socket ->

@@ -24,7 +24,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var networkMonitor: NetworkMonitor
     private var checkJob: Job? = null
-    private val hostUrl = "http://192.168.1.51"
+    private val hostUrl = "http://motorcontroller.local/"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
