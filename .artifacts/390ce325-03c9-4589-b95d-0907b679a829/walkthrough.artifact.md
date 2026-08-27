@@ -5,7 +5,8 @@ I have implemented a production-ready Android application that serves as a mobil
 ## Key Features Implemented
 
 ### 1. Robust Connectivity Management
-- **Intelligent Network Monitoring**: The app differentiates between being disconnected from Wi-Fi and the motor controller being unreachable on the local network.
+- **Optimized mDNS Support**: Improved connectivity logic for `.local` hostnames by delegating reachability to the WebView's robust network stack, ensuring reliable loading of `motorcontroller.local`.
+- **Intelligent Network Monitoring**: The app differentiates between being disconnected from Wi-Fi and the motor controller being unreachable, with improved reliability for local hostnames.
 - **Automatic Recovery**: Uses `ConnectivityManager.NetworkCallback` to automatically detect when a network becomes available and attempts to reconnect without user intervention.
 - **Reachability Check**: Performs a socket-based connection test to `192.168.1.51` with a short timeout to ensure the UI never hangs.
 

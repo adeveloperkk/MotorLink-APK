@@ -118,12 +118,12 @@ class MainActivity : AppCompatActivity() {
                 binding.pbLoading.visibility = View.VISIBLE
             }
 
-            val status = networkMonitor.getFullStatus()
-            
-            if (status == NetworkMonitor.NetworkStatus.AVAILABLE) {
-                showWebView()
+            // Check if Wi-Fi is connected at all
+            if (!networkMonitor.isWifiConnected()) {
+                showError(NetworkMonitor.NetworkStatus.WIFI_DISCONNECTED)
             } else {
-                showError(status)
+                // If Wi-Fi is on, attempt to load the WebView and let it handle reachability
+                showWebView()
             }
 
             if (isRetry) {
@@ -151,6 +151,8 @@ class MainActivity : AppCompatActivity() {
     private fun showError(status: NetworkMonitor.NetworkStatus) {
         binding.webView.visibility = View.GONE
         binding.errorView.errorContainer.visibility = View.VISIBLE
+        binding.pbLoading.visibility = View.GONE
+        binding.swipeRefresh.isRefreshing = false
         startMotorAnimation()
 
         when (status) {
