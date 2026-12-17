@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.elevatebharat.motorlink"
+    namespace = "com.developerkk.motorlink"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.elevatebharat.motorlink"
+        applicationId = "com.developerkk.motorlink"
         minSdk = 24
         targetSdk = 35
         versionCode = 1

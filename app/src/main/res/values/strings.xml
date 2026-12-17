@@ -6,6 +6,6 @@
     <string name="error_unreachable_desc">Make sure the motor controller is powered on and connected to the same Wi-Fi network.</string>
     <string name="retry_connection">Retry Connection</string>
     <string name="device_info">Device: motorcontroller.local</string>
-    <string name="footer_text">Powered by Elevate Bharat</string>
+    <string name="footer_text">Powered by Developerkk</string>
     <string name="app_title_label">MOTORLINK</string>
 </resources>

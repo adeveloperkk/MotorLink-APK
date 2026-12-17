@@ -5,9 +5,8 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.IOException
-import java.net.InetSocketAddress
-import java.net.Socket
+import java.net.HttpURLConnection
+import java.net.URL
 
 class NetworkMonitor(private val context: Context) {
 
@@ -24,14 +23,19 @@ class NetworkMonitor(private val context: Context) {
         return capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
     }
 
-    suspend fun checkHostReachability(host: String = "motorcontroller.local", port: Int = 80, timeout: Int = 2000): Boolean {
+    suspend fun checkHostReachability(urlString: String = "http://motorcontroller.local/", timeout: Int = 2500): Boolean {
         return withContext(Dispatchers.IO) {
             try {
-                Socket().use { socket ->
-                    socket.connect(InetSocketAddress(host, port), timeout)
-                    true
-                }
-            } catch (e: IOException) {
+                val url = URL(urlString)
+                val connection = url.openConnection() as HttpURLConnection
+                connection.connectTimeout = timeout
+                connection.readTimeout = timeout
+                connection.requestMethod = "GET"
+                connection.connect()
+                val responseCode = connection.responseCode
+                connection.disconnect()
+                responseCode in 200..399
+            } catch (e: Exception) {
                 false
             }
         }
