@@ -1,7 +1,6 @@
-package com.elevatebharat.motorlink
+package com.developerkk.motorlink
 
 import org.junit.Test
-
 import org.junit.Assert.*
 
 /**

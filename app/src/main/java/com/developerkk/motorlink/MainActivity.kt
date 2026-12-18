@@ -24,6 +24,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var networkMonitor: NetworkMonitor
     private var checkJob: Job? = null
+    private var pollingJob: Job? = null
     private val hostUrl = "http://motorcontroller.local/"
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,6 +46,17 @@ class MainActivity : AppCompatActivity() {
 
         // Initial check
         performFullCheck()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        performFullCheck()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        stopAutoRefreshPolling()
+        checkJob?.cancel()
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -137,8 +149,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showWebView() {
+        stopAutoRefreshPolling()
         binding.webView.visibility = View.VISIBLE
         binding.errorView.errorContainer.visibility = View.GONE
+        binding.pbLoading.visibility = View.VISIBLE
         stopMotorAnimation()
         
         if (binding.webView.url == null) {
@@ -154,6 +168,7 @@ class MainActivity : AppCompatActivity() {
         binding.pbLoading.visibility = View.GONE
         binding.swipeRefresh.isRefreshing = false
         startMotorAnimation()
+        startAutoRefreshPolling()
 
         when (status) {
             NetworkMonitor.NetworkStatus.WIFI_DISCONNECTED -> {
@@ -166,6 +181,26 @@ class MainActivity : AppCompatActivity() {
             }
             else -> {}
         }
+    }
+
+    private fun startAutoRefreshPolling() {
+        if (pollingJob?.isActive == true) return
+        pollingJob = lifecycleScope.launch {
+            while (true) {
+                delay(4000) // Poll every 4 seconds when unreachable
+                if (binding.errorView.errorContainer.visibility == View.VISIBLE && networkMonitor.isWifiConnected()) {
+                    if (networkMonitor.checkHostReachability()) {
+                        showWebView()
+                        break
+                    }
+                }
+            }
+        }
+    }
+
+    private fun stopAutoRefreshPolling() {
+        pollingJob?.cancel()
+        pollingJob = null
     }
 
     private fun startMotorAnimation() {

@@ -28,8 +28,8 @@ I have implemented a production-ready Android application that serves as a mobil
 
 ## Project Structure
 
-- [MainActivity.kt](file:///C:/Users/krish/AndroidStudioProjects/MotorLink/app/src/main/java/com/elevatebharat/motorlink/MainActivity.kt): Core logic for WebView, UI state management, and animations.
-- [NetworkMonitor.kt](file:///C:/Users/krish/AndroidStudioProjects/MotorLink/app/src/main/java/com/elevatebharat/motorlink/NetworkMonitor.kt): Helper class for Wi-Fi and host reachability checks.
+- [MainActivity.kt](file:///C:/Users/krish/AndroidStudioProjects/MotorLink/app/src/main/java/com/developerkk/motorlink/MainActivity.kt): Core logic for WebView, UI state management, and animations.
+- [NetworkMonitor.kt](file:///C:/Users/krish/AndroidStudioProjects/MotorLink/app/src/main/java/com/developerkk/motorlink/NetworkMonitor.kt): Helper class for Wi-Fi and host reachability checks.
 - [network_security_config.xml](file:///C:/Users/krish/AndroidStudioProjects/MotorLink/app/src/main/res/xml/network_security_config.xml): Permission for local HTTP traffic.
 - [activity_main.xml](file:///C:/Users/krish/AndroidStudioProjects/MotorLink/app/src/main/res/layout/activity_main.xml) & [view_error.xml](file:///C:/Users/krish/AndroidStudioProjects/MotorLink/app/src/main/res/layout/view_error.xml): Clean, Material Design layouts.
 
